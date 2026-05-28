@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlvc"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    # CLI
+    "click>=8.1",
+    "rich>=13.0",
+
+    # Storage
+    "boto3>=1.34",
+    "psycopg2-binary>=2.9",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "redis>=5.0",
+
+    # ML utilities
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scikit-learn>=1.4",
+    "joblib>=1.3",
+
+    # Monitoring
+    "evidently>=0.4",
+    "scipy>=1.12",
+
+    # API
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.0",
+
+    # Configuration
+    "python-dotenv>=1.0",
+    "pydantic-settings>=2.0",
+]
+
+[project.optional-dependencies]
+kafka = ["kafka-python>=2.0"]
+query = ["google-genai>=1.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.0",
+    "moto[s3]>=5.0",
+    "factory-boy>=3.3",
+    "httpx>=0.26",
+    "testcontainers[postgres]>=3.7",
+]
+
+[project.scripts]
+mlvc = "mlvc.cli.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mlvc*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

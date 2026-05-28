@@ -1,0 +1,24 @@
+.layout { display: flex; flex-direction: column; min-height: 100vh; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--blue);
+  letter-spacing: -.02em;
+  margin-right: 8px;
+}
+
+.nav a { color: var(--text-muted); font-size: 14px; }
+.nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+
+.main { flex: 1; padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; }

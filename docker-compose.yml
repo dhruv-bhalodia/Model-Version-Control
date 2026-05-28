@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mlvc
+      POSTGRES_USER: mlvc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localpass}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "mlvc"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      MLVC_DATABASE_URL: postgresql://mlvc:${POSTGRES_PASSWORD:-localpass}@postgres/mlvc
+      MLVC_REDIS_URL: redis://redis:6379
+      MLVC_S3_BUCKET: ${MLVC_S3_BUCKET:-mlvc-local-dev}
+      MLVC_API_KEY: ${MLVC_API_KEY:-dev-api-key-change-in-production}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-minioadmin}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-minioadmin}
+      AWS_ENDPOINT_URL: http://minio:9000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
+  redis_data:
