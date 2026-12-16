@@ -66,8 +66,8 @@ All optional services degrade gracefully — everything else keeps working if th
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/yourusername/mlvc.git
-cd mlvc
+git clone https://github.com/dhruv-bhalodia/Model-Version-Control.git
+cd Model-Version-Control
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
